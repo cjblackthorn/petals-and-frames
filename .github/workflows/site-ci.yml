@@ -21,4 +21,6 @@ jobs:
       - name: Validate pages, local links, assets and review disclosures
         run: python3 scripts/validate_site.py
       - name: Check gallery JavaScript syntax
-        run: node --check assets/js/gallery.js
+        run: |
+          node --check assets/js/gallery.js
+          node --check assets/js/site.js

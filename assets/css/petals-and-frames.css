@@ -22,3 +22,12 @@
     scroll-behavior:auto!important;
   }
 }
+
+/* Preserve former inline layout and gallery preview declarations. */
+.hero-actions.hero-actions-center { justify-content: center; }
+.pricing-details.pad-bottom-4, .faq-grid.pad-bottom-4 { padding-bottom: 4rem; }
+.pricing-details.pad-bottom-5 { padding-bottom: 5rem; }
+.preview-tile.preview-portraits { background-image: linear-gradient(rgba(62,43,39,.15), rgba(62,43,39,.35)), url('../../_gallery/portraits-snow/snow-burgundy-smiling-close.jpg'); }
+.preview-tile.preview-florals { background-image: linear-gradient(rgba(62,43,39,.12), rgba(62,43,39,.28)), url('../../_gallery/florals-details/pink-rose-bee-backlit.jpg'); }
+.preview-tile.preview-atmosphere { background-image: linear-gradient(rgba(62,43,39,.10), rgba(62,43,39,.35)), url('../../_gallery/aquarium-abstracts/jellyfish-magenta-art-print.jpg'); }
+.preview-tile.preview-landscapes { background-image: linear-gradient(rgba(62,43,39,.10), rgba(62,43,39,.35)), url('../../_gallery/landscapes-coast/haystack-rock-dramatic-sky.jpg'); }
