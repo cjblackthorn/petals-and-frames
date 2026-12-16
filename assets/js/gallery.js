@@ -50,12 +50,20 @@ function renderGallery() {
     .map(category => `<button class="gallery-filter" type="button" data-filter="${category}">${category}</button>`)
     .join('');
 
+  // Image errors do not bubble; capture them across gallery redraws.
+  galleryRoot.addEventListener('error', event => {
+    const image = event.target;
+    if (image instanceof HTMLImageElement && image.matches('.gallery-image-link img')) {
+      image.closest('.gallery-item')?.classList.add('image-missing');
+    }
+  }, true);
+
   function draw(filter = 'All') {
     currentItems = filter === 'All' ? galleryItems : galleryItems.filter(item => item.category === filter);
     galleryRoot.innerHTML = currentItems.map((item, index) => `
       <article class="gallery-item" data-category="${item.category}">
         <button class="gallery-image-link" type="button" data-gallery-index="${index}" aria-label="Open ${item.title}">
-          <img src="${item.file}" alt="${item.title}" loading="lazy" onerror="this.closest('.gallery-item').classList.add('image-missing')">
+          <img src="${item.file}" alt="${item.title}" loading="lazy">
           <div class="gallery-placeholder"><span>${item.category}</span></div>
         </button>
         <div class="gallery-caption">
